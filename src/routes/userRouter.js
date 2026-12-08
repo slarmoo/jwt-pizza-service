@@ -22,6 +22,20 @@ userRouter.docs = [
     example: `curl -X PUT localhost:3000/api/user/1 -d '{"name":"常用名字", "email":"a@jwt.com", "password":"admin"}' -H 'Content-Type: application/json' -H 'Authorization: Bearer tttttt'`,
     response: { user: { id: 1, name: '常用名字', email: 'a@jwt.com', roles: [{ role: 'admin' }] }, token: 'tttttt' },
   },
+  // {
+  //   method: 'DELETE',
+  //   path: '/api/user/:userId',
+  // },
+  // {
+  //   method: 'GET',
+  //   path: '/api/user?page=1&limit=10&name=*',
+  //   response: {
+  //     "users": [
+  //       { "id": 3, "name": "Kai Chen", "email": "d@jwt.com", "roles": [{ "role": "diner" }] },
+  //       { "id": 5, "name": "Buddy", "email": "b@jwt.com", "roles": [{ "role": "admin" }] }
+  //     ], "more": true
+  //   }
+  // }
 ];
 
 // getUser

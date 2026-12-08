@@ -3,6 +3,7 @@ const jwt = require('jsonwebtoken');
 const config = require('../config.js');
 const { asyncHandler } = require('../endpointHelper.js');
 const { DB, Role } = require('../database/database.js');
+const metrics = require("../metrics.js");
 
 const authRouter = express.Router();
 
@@ -39,6 +40,7 @@ async function setAuthUser(req, res, next) {
         // Check the database to make sure the token is valid.
         req.user = jwt.verify(token, config.jwtSecret);
         req.user.isRole = (role) => !!req.user.roles.find((r) => r.role === role);
+        metrics.trackActiveUser(req.user.id);
       }
     } catch {
       req.user = null;
@@ -50,8 +52,11 @@ async function setAuthUser(req, res, next) {
 // Authenticate token
 authRouter.authenticateToken = (req, res, next) => {
   if (!req.user) {
+    metrics.authenticationAttempt(false);
     return res.status(401).send({ message: 'unauthorized' });
   }
+  metrics.authenticationAttempt(true);
+  metrics.trackActiveUser(req.user.id);
   next();
 };
 
@@ -85,7 +90,10 @@ authRouter.delete(
   '/',
   authRouter.authenticateToken,
   asyncHandler(async (req, res) => {
-    await clearAuth(req);
+    const userid = await clearAuth(req);
+    if (userid) {
+      metrics.userLoggedOut(userid);
+    }
     res.json({ message: 'logout successful' });
   })
 );
@@ -99,7 +107,7 @@ async function setAuth(user) {
 async function clearAuth(req) {
   const token = readAuthToken(req);
   if (token) {
-    await DB.logoutUser(token);
+    return await DB.logoutUser(token);
   }
 }
 

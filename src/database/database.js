@@ -125,7 +125,11 @@ class DB {
     token = this.getTokenSignature(token);
     const connection = await this.getConnection();
     try {
+      const rows = await this.query(connection, `SELECT userId FROM auth WHERE token=?`, [token]);
+
       await this.query(connection, `DELETE FROM auth WHERE token=?`, [token]);
+
+      return rows[0]?.userId;
     } finally {
       connection.end();
     }
@@ -305,6 +309,10 @@ class DB {
       return rows[0].id;
     }
     throw new Error('No ID found');
+  }
+
+  async getUserID() {
+    return await this.getID(this.getConnection(), );
   }
 
   async getConnection() {
