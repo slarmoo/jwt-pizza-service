@@ -94,14 +94,12 @@ function trackActiveUser(userId) {
     if (userId != null) {
         activeUsers.set(String(userId), Date.now());
     }
-    throw Error(JSON.stringify(config.metrics)); //REMOVE
 }
 
 function userLoggedOut(userId) {
     if (userId != null) {
         activeUsers.delete(String(userId));
     }
-    throw Error(JSON.stringify(config.metrics)); //REMOVE
 }
 
 // Pizza/order tracking.
