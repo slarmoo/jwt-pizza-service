@@ -100,8 +100,9 @@ orderRouter.post(
         reqBody: JSON.stringify(orderReq),
         resBody: JSON.stringify(j)
       });
-    } catch {
+    } catch (e) {
       finishMetrics(false);
+      throw (e);
     }
   })
 );
