@@ -4,6 +4,7 @@ const { Role, DB } = require('../database/database.js');
 const { authRouter } = require('./authRouter.js');
 const { asyncHandler, StatusCodeError } = require('../endpointHelper.js');
 const metrics = require("../metrics.js");
+const logger = require('../logger.js');
 
 const orderRouter = express.Router();
 
@@ -95,6 +96,10 @@ orderRouter.post(
         finishMetrics(false, order);
         res.status(500).send({ message: 'Failed to fulfill order at factory', followLinkToEndChaos: j.reportUrl });
       }
+      logger.log(logger.statusToLogLevel(r.status), 'http', {
+        reqBody: JSON.stringify(orderReq),
+        resBody: JSON.stringify(j)
+      });
     } catch {
       finishMetrics(false);
     }
