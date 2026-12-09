@@ -61,6 +61,7 @@ function recordDuration(name, duration, attributes = {}) {
 // HTTP request tracking.
 function requestTracker(req, res, next) {
     const start = process.hrtime.bigint();
+    console.log(config.metrics); //REMOVE
 
     res.on('finish', () => {
         const endpoint = req.baseUrl + (req.route?.path || req.path);
