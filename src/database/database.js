@@ -302,9 +302,9 @@ class DB {
   async query(connection, sql, params) {
     const [results] = await connection.execute(sql, params);
     logger.log('info', 'sql', {
-      request: sql,
+      reqBody: sql,
       params: JSON.stringify(params),
-      response: JSON.stringify(results)
+      resBody: JSON.stringify(results)
     });
     return results;
   }
